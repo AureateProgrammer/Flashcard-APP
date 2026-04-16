@@ -35,7 +35,7 @@ const editDeckNameInput = document.getElementById('edit-deck-name-input');
 const editCardFrontInput = document.getElementById('edit-card-front-input');
 const editCardBackInput = document.getElementById('edit-card-back-input');
 
-const editDeckBtn = document.getElementById('edit-deck-btn');
+// Modal buttons
 const createDeckBtn = document.getElementById('create-deck-btn');
 const cancelDeckBtn = document.getElementById('cancel-deck-btn');
 const createCardBtn = document.getElementById('create-card-btn');
