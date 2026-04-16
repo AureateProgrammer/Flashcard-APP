@@ -12,6 +12,7 @@ const deckTitle = document.getElementById('deck-title');
 const searchInput = document.getElementById('search');
 const shuffleBtn = document.getElementById('shuffle-btn');
 const newCardBtn = document.getElementById('new-card-btn');
+const editDeckBtn = document.getElementById('edit-deck-btn');
 const card = document.getElementById('card');
 const cardFront = document.querySelector('.card-front');
 const cardBack = document.querySelector('.card-back');
@@ -34,7 +35,7 @@ const editDeckNameInput = document.getElementById('edit-deck-name-input');
 const editCardFrontInput = document.getElementById('edit-card-front-input');
 const editCardBackInput = document.getElementById('edit-card-back-input');
 
-// Modal buttons
+const editDeckBtn = document.getElementById('edit-deck-btn');
 const createDeckBtn = document.getElementById('create-deck-btn');
 const cancelDeckBtn = document.getElementById('cancel-deck-btn');
 const createCardBtn = document.getElementById('create-card-btn');
@@ -58,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupEventListeners() {
     newDeckBtn.addEventListener('click', openNewDeckModal);
     newCardBtn.addEventListener('click', openNewCardModal);
+    editDeckBtn.addEventListener('click', openEditDeckModal);
     shuffleBtn.addEventListener('click', shuffleCards);
     searchInput.addEventListener('input', handleSearch);
     prevBtn.addEventListener('click', prevCard);
@@ -81,6 +83,7 @@ function setupEventListeners() {
 
     // Delegated events for deck list
     deckList.addEventListener('click', handleDeckClick);
+    card.addEventListener('dblclick', openEditCardModal);
 }
 
 // Storage helpers
@@ -192,6 +195,7 @@ function updateUI() {
         deckTitle.textContent = deck.name;
         renderCard();
         newCardBtn.disabled = false;
+        editDeckBtn.disabled = false;
         shuffleBtn.disabled = deck.cards.length === 0;
         prevBtn.disabled = deck.cards.length <= 1;
         nextBtn.disabled = deck.cards.length <= 1;
@@ -201,6 +205,7 @@ function updateUI() {
         cardBack.textContent = '';
         card.classList.remove('is-flipped');
         newCardBtn.disabled = true;
+        editDeckBtn.disabled = true;
         shuffleBtn.disabled = true;
         prevBtn.disabled = true;
         nextBtn.disabled = true;
@@ -302,26 +307,58 @@ function handleDeckClick(e) {
 }
 
 // Modals
+// Modal focus trap and accessibility
+function openModal(modal, firstFocusable) {
+    modal.setAttribute('aria-hidden', 'false');
+    const focusableElements = modal.querySelectorAll('button, input, textarea');
+    const firstElement = firstFocusable || focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    modal.addEventListener('keydown', function trapFocus(e) {
+        if (e.key === 'Tab') {
+            if (e.shiftKey) {
+                if (document.activeElement === firstElement) {
+                    e.preventDefault();
+                    lastElement.focus();
+                }
+            } else {
+                if (document.activeElement === lastElement) {
+                    e.preventDefault();
+                    firstElement.focus();
+                }
+            }
+        } else if (e.key === 'Escape') {
+            closeModal(modal);
+        }
+    });
+
+    firstElement.focus();
+    modal._trapFocus = trapFocus;
+}
+
+function closeModal(modal) {
+    modal.setAttribute('aria-hidden', 'true');
+    if (modal._trapFocus) {
+        modal.removeEventListener('keydown', modal._trapFocus);
+    }
+}
+
+// Update modal open functions
 function openNewDeckModal() {
-    newDeckModal.setAttribute('aria-hidden', 'false');
-    deckNameInput.focus();
+    openModal(newDeckModal, deckNameInput);
 }
 
 function closeNewDeckModal() {
-    newDeckModal.setAttribute('aria-hidden', 'true');
-    deckNameInput.value = '';
+    closeModal(newDeckModal);
     newDeckBtn.focus();
 }
 
 function openNewCardModal() {
-    newCardModal.setAttribute('aria-hidden', 'false');
-    cardFrontInput.focus();
+    openModal(newCardModal, cardFrontInput);
 }
 
 function closeNewCardModal() {
-    newCardModal.setAttribute('aria-hidden', 'true');
-    cardFrontInput.value = '';
-    cardBackInput.value = '';
+    closeModal(newCardModal);
     newCardBtn.focus();
 }
 
@@ -329,13 +366,11 @@ function openEditDeckModal() {
     const deck = decks.find(d => d.id === activeDeckId);
     if (!deck) return;
     editDeckNameInput.value = deck.name;
-    editDeckModal.setAttribute('aria-hidden', 'false');
-    editDeckNameInput.focus();
+    openModal(editDeckModal, editDeckNameInput);
 }
 
 function closeEditDeckModal() {
-    editDeckModal.setAttribute('aria-hidden', 'true');
-    editDeckNameInput.value = '';
+    closeModal(editDeckModal);
 }
 
 function openEditCardModal() {
@@ -344,14 +379,11 @@ function openEditCardModal() {
     const cardData = deck.cards[currentCardIndex];
     editCardFrontInput.value = cardData.front;
     editCardBackInput.value = cardData.back;
-    editCardModal.setAttribute('aria-hidden', 'false');
-    editCardFrontInput.focus();
+    openModal(editCardModal, editCardFrontInput);
 }
 
 function closeEditCardModal() {
-    editCardModal.setAttribute('aria-hidden', 'true');
-    editCardFrontInput.value = '';
-    editCardBackInput.value = '';
+    closeModal(editCardModal);
 }
 
 // Add right-click context menu for decks and cards
