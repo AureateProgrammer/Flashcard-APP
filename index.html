@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards App</title>
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Flashcards App</h1>
+        <button id="new-deck-btn" aria-label="Create new deck">New Deck</button>
+    </header>
+    <aside id="sidebar">
+        <ul id="deck-list"></ul>
+    </aside>
+    <main>
+        <h2 id="deck-title">Select a Deck</h2>
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="Search cards" aria-label="Search cards">
+            <button id="shuffle-btn" aria-label="Shuffle cards">Shuffle</button>
+            <button id="new-card-btn" aria-label="Add new card">New Card</button>
+        </div>
+        <div class="card-container">
+            <div class="card" id="card">
+                <div class="card-front">Front</div>
+                <div class="card-back">Back</div>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="prev-btn" aria-label="Previous card">Previous</button>
+            <button id="flip-btn" aria-label="Flip card">Flip</button>
+            <button id="next-btn" aria-label="Next card">Next</button>
+        </div>
+    </main>
+    <footer>
+        <p>Instructions: Select a deck from the sidebar. Use the buttons to navigate cards. Press Space to flip, Arrow keys for prev/next.</p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="new-deck-modal" class="modal" role="dialog" aria-labelledby="new-deck-title" aria-hidden="true">
+        <div class="modal-content">
+            <h3 id="new-deck-title">New Deck</h3>
+            <input type="text" id="deck-name-input" placeholder="Deck name" aria-label="Deck name">
+            <div class="modal-buttons">
+                <button id="create-deck-btn">Create</button>
+                <button id="cancel-deck-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="new-card-modal" class="modal" role="dialog" aria-labelledby="new-card-title" aria-hidden="true">
+        <div class="modal-content">
+            <h3 id="new-card-title">New Card</h3>
+            <textarea id="card-front-input" placeholder="Front" aria-label="Card front"></textarea>
+            <textarea id="card-back-input" placeholder="Back" aria-label="Card back"></textarea>
+            <div class="modal-buttons">
+                <button id="create-card-btn">Create</button>
+                <button id="cancel-card-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-deck-modal" class="modal" role="dialog" aria-labelledby="edit-deck-title" aria-hidden="true">
+        <div class="modal-content">
+            <h3 id="edit-deck-title">Edit Deck</h3>
+            <input type="text" id="edit-deck-name-input" aria-label="Deck name">
+            <div class="modal-buttons">
+                <button id="save-deck-btn">Save</button>
+                <button id="delete-deck-btn">Delete</button>
+                <button id="cancel-edit-deck-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-card-modal" class="modal" role="dialog" aria-labelledby="edit-card-title" aria-hidden="true">
+        <div class="modal-content">
+            <h3 id="edit-card-title">Edit Card</h3>
+            <textarea id="edit-card-front-input" placeholder="Front" aria-label="Card front"></textarea>
+            <textarea id="edit-card-back-input" placeholder="Back" aria-label="Card back"></textarea>
+            <div class="modal-buttons">
+                <button id="save-card-btn">Save</button>
+                <button id="delete-card-btn">Delete</button>
+                <button id="cancel-edit-card-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
